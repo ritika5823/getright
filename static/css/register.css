@@ -1,0 +1,194 @@
+.register-page {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.register-intro {
+  padding: 34px 30px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #091827, #163d56);
+  color: #fff;
+}
+
+.register-intro .eyebrow {
+  color: #69d6e8;
+}
+
+.register-intro h1 {
+  margin: 12px 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.12;
+}
+
+.register-intro > p:not(.eyebrow) {
+  color: #d3e2ec;
+  line-height: 1.6;
+}
+
+.register-intro ul {
+  display: grid;
+  gap: 22px;
+  margin: 32px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.register-intro li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.register-intro li > span {
+  display: grid;
+  flex: 0 0 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid #477086;
+  border-radius: 50%;
+  color: #69d6e8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.register-intro li strong,
+.register-intro li small {
+  display: block;
+}
+
+.register-intro li small {
+  margin-top: 4px;
+  color: #b7cbd8;
+  line-height: 1.5;
+}
+
+.register-intro .register-note {
+  padding-top: 18px;
+  border-top: 1px solid #315167;
+  font-size: 13px;
+}
+
+.register-card {
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px #0b1c2a12;
+}
+
+.register-heading {
+  margin-bottom: 22px;
+}
+
+.register-heading h2 {
+  margin: 6px 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 25px;
+}
+
+.register-heading p:last-child {
+  margin: 5px 0 0;
+}
+
+.register-form > .form-grid,
+.register-passwords {
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.register-form .form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #425466;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.register-form .form-grid input,
+.register-form .form-grid select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #cbd6df;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.register-form .form-grid input:focus,
+.register-form .form-grid select:focus {
+  border-color: var(--blue);
+  outline: 3px solid #1677ff24;
+}
+
+.register-form .span-2 {
+  grid-column: 1 / -1;
+}
+
+.register-form .field-error {
+  margin: 0;
+}
+
+.register-form button {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 4px;
+  border-radius: 7px;
+}
+
+.register-signin {
+  margin: 18px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 14px;
+}
+
+.register-signin a {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .register-page {
+    grid-template-columns: 1fr;
+  }
+
+  .register-intro {
+    padding: 26px;
+  }
+
+  .register-intro ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .register-intro li {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 560px) {
+  .register-card {
+    padding: 20px;
+  }
+
+  .register-intro ul {
+    grid-template-columns: 1fr;
+  }
+
+  .register-intro li {
+    flex-direction: row;
+  }
+
+  .register-form > .form-grid,
+  .register-passwords {
+    grid-template-columns: 1fr;
+  }
+
+  .register-form .span-2 {
+    grid-column: auto;
+  }
+}

@@ -1,0 +1,1 @@
+"""GetRight backend package."""

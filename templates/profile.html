@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_business_fields.html" import business_fields %}
+{% block title %}Profile · GetRight{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">{{ user.role_label }}</p>
+    <h1>Profile</h1>
+  </div>
+</section>
+<section class="panel form-card">
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {{ business_fields(form, errors, business_types) }}
+    <div class="form-grid">
+      <label>New password <span class="muted">(leave blank to keep the current one)</span>
+        <input type="password" name="password" minlength="8" autocomplete="new-password">
+      </label>
+      <label>Confirm new password
+        <input type="password" name="confirm_password" minlength="8" autocomplete="new-password">
+      </label>
+      {% if errors.password %}<p class="field-error">{{ errors.password }}</p>{% endif %}
+      {% if errors.confirm_password %}<p class="field-error">{{ errors.confirm_password }}</p>{% endif %}
+    </div>
+    <button type="submit">Save profile</button>
+  </form>
+  <p class="muted">Member since {{ user.created_at|ist }}</p>
+</section>
+{% endblock %}

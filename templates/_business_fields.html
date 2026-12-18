@@ -1,0 +1,61 @@
+{% macro business_fields(form, errors, business_types) %}
+<div class="form-grid">
+  <label>Business name
+    <input name="business_name" value="{{ form.get('business_name', '') }}" required maxlength="180">
+  </label>
+  <label>Contact person
+    <input name="contact_person" value="{{ form.get('contact_person', '') }}" required maxlength="120">
+  </label>
+  {% if errors.business_name %}<p class="field-error">{{ errors.business_name }}</p>{% endif %}
+  {% if errors.contact_person %}<p class="field-error">{{ errors.contact_person }}</p>{% endif %}
+  <label>Email
+    <input type="email" name="email" value="{{ form.get('email', '') }}" required maxlength="180" autocomplete="username">
+  </label>
+  <label>Phone
+    <input name="phone" value="{{ form.get('phone', '') }}" required maxlength="30">
+  </label>
+  {% if errors.email %}<p class="field-error">{{ errors.email }}</p>{% endif %}
+  {% if errors.phone %}<p class="field-error">{{ errors.phone }}</p>{% endif %}
+  <label>Business type
+    <select name="business_type" required>
+      <option value="">Select</option>
+      {% for value, label in business_types %}
+      <option value="{{ value }}" {% if form.get('business_type') == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>City
+    <input name="city" value="{{ form.get('city', '') }}" required maxlength="80" list="city-list">
+  </label>
+  {% if errors.business_type %}<p class="field-error">{{ errors.business_type }}</p>{% endif %}
+  {% if errors.city %}<p class="field-error">{{ errors.city }}</p>{% endif %}
+  <label class="span-2">Industrial area
+    <input name="industrial_area" value="{{ form.get('industrial_area', '') }}" required maxlength="120" list="area-list">
+  </label>
+  {% if errors.industrial_area %}<p class="field-error span-2">{{ errors.industrial_area }}</p>{% endif %}
+  <label class="span-2">Address
+    <input name="address" value="{{ form.get('address', '') }}" required maxlength="300">
+  </label>
+  {% if errors.address %}<p class="field-error span-2">{{ errors.address }}</p>{% endif %}
+  <label>Latitude <span class="muted">(optional)</span>
+    <input name="latitude" value="{{ form.get('latitude', '') }}" inputmode="decimal" placeholder="21.1458">
+  </label>
+  <label>Longitude <span class="muted">(optional)</span>
+    <input name="longitude" value="{{ form.get('longitude', '') }}" inputmode="decimal" placeholder="79.0882">
+  </label>
+  {% if errors.latitude %}<p class="field-error">{{ errors.latitude }}</p>{% endif %}
+  {% if errors.longitude %}<p class="field-error">{{ errors.longitude }}</p>{% endif %}
+</div>
+<datalist id="area-list">
+  <option value="Nagpur"></option>
+  <option value="Hingna MIDC"></option>
+  <option value="Butibori MIDC"></option>
+  <option value="MIHAN"></option>
+</datalist>
+<datalist id="city-list">
+  <option value="Nagpur"></option>
+  <option value="Amravati"></option>
+  <option value="Wardha"></option>
+  <option value="Chandrapur"></option>
+</datalist>
+{% endmacro %}

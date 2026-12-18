@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} · GetRight{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <p class="eyebrow">Error {{ code }}</p>
+  <h1>{{ message }}</h1>
+  <p><a class="button" href="{{ url_for('main.dashboard') if current_user else url_for('main.index') }}">Back</a></p>
+</section>
+{% endblock %}
+{% block public %}
+<section class="panel narrow">
+  <p class="eyebrow">Error {{ code }}</p>
+  <h1>{{ message }}</h1>
+  <p><a class="button" href="{{ url_for('main.index') }}">Back to GetRight</a></p>
+</section>
+{% endblock %}

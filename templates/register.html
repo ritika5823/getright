@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_business_fields.html" import business_fields %}
+{% block title %}Create your account · GetRight{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">{% endblock %}
+{% block public %}
+<div class="register-page">
+  <aside class="register-intro">
+    <p class="eyebrow">Get started with GetRight</p>
+    <h1>Keep your operations moving.</h1>
+    <p>Join the local network connecting industrial businesses with the parts and suppliers they need.</p>
+    <ul>
+      <li><span>01</span><div><strong>Find parts faster</strong><small>Search verified local inventory and compare relevant matches.</small></div></li>
+      <li><span>02</span><div><strong>Reach the right people</strong><small>Connect with factories, suppliers, dealers, and repair shops.</small></div></li>
+      <li><span>03</span><div><strong>Respond to urgent needs</strong><small>Post requests and receive offers from businesses with available stock.</small></div></li>
+    </ul>
+    <p class="register-note">Your account is for your business. Add inventory and contact details after signing up.</p>
+  </aside>
+  <section class="panel register-card">
+    <div class="register-heading">
+      <p class="eyebrow">Create a business account</p>
+      <h2>Tell us about your business</h2>
+      <p class="muted">All fields are required except your location coordinates.</p>
+    </div>
+    <form method="post" class="register-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="next" value="{{ next_url }}">
+      {{ business_fields(form, errors, business_types) }}
+      <div class="form-grid register-passwords">
+        <label>Password
+          <input type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+        </label>
+        <label>Confirm password
+          <input type="password" name="confirm_password" required minlength="8" autocomplete="new-password" placeholder="Enter it again">
+        </label>
+        {% if errors.password %}<p class="field-error">{{ errors.password }}</p>{% endif %}
+        {% if errors.confirm_password %}<p class="field-error">{{ errors.confirm_password }}</p>{% endif %}
+      </div>
+      <button type="submit">Create account</button>
+    </form>
+    <p class="register-signin">Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}GetRight{% endblock %}</title>
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <link rel="icon" href="{{ url_for('static', filename='images/logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block styles %}{% endblock %}
+</head>
+<body>
+  <input id="nav-toggle" class="nav-toggle" type="checkbox">
+  {% if current_user %}
+  <label for="nav-toggle" class="nav-button">Menu</label>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('main.dashboard') }}">
+      <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="36" height="36">
+      <span>GetRight</span>
+    </a>
+    <p class="brand-tag">The right part. The right place. The right time.</p>
+    <nav class="side-nav">
+      <a class="{% if request.path == url_for('main.dashboard') %}is-active{% endif %}" href="{{ url_for('main.dashboard') }}">Dashboard</a>
+      <a class="{% if request.path.startswith('/find') or request.path.startswith('/matches') %}is-active{% endif %}" href="{{ url_for('inventory.find_parts') }}">Find Parts</a>
+      <a class="{% if request.path.startswith('/inventory') %}is-active{% endif %}" href="{{ url_for('inventory.inventory') }}">My Inventory</a>
+      <a class="{% if request.path.startswith('/requests') %}is-active{% endif %}" href="{{ url_for('requests.requests_home') }}">Emergency Requests</a>
+      <a class="{% if request.path.startswith('/supplier') %}is-active{% endif %}" href="{{ url_for('supplier.suppliers') }}">Supplier Network</a>
+      <a class="{% if request.path.startswith('/messages') %}is-active{% endif %}" href="{{ url_for('messaging.messages') }}">Messages{% if unread_messages %} <span class="count">{{ unread_messages }}</span>{% endif %}</a>
+      <a class="{% if request.path == url_for('auth.profile') %}is-active{% endif %}" href="{{ url_for('auth.profile') }}">Profile</a>
+    </nav>
+    <form method="post" action="{{ url_for('auth.logout') }}" class="logout-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">Logout</button>
+    </form>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div>
+        <strong>{{ current_user.business_name }}</strong>
+        <span class="muted">{{ current_user.role_label }} · {{ current_user.place_label }}</span>
+      </div>
+      <details class="alert-menu">
+        <summary>Alerts{% if unread_notifications %} <span class="count">{{ unread_notifications }}</span>{% endif %}</summary>
+        <div class="alert-list">
+          {% if recent_notifications %}
+            {% for note in recent_notifications %}
+            <a href="{{ url_for('messaging.open_notification', note_id=note.id) }}">
+              <span>{{ note.message }}</span>
+              <small>{{ note.created_at|ist }}{% if not note.is_read %} · New{% endif %}</small>
+            </a>
+            {% endfor %}
+          {% else %}
+            <p class="muted">No notifications yet.</p>
+          {% endif %}
+        </div>
+      </details>
+    </header>
+    {% if current_user.is_demo %}
+    <p class="demo-banner">DEMO DATA account. Sample businesses, parts, and requests are fictional and stored in the local database.</p>
+    {% endif %}
+    <main class="content">
+      {% include "_flashes.html" %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  {% else %}
+  <header class="public-bar">
+    <a class="brand" href="{{ url_for('main.index') }}">
+      <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="" width="36" height="36">
+      <span>GetRight</span>
+    </a>
+    <nav>
+      <a href="{{ url_for('auth.login') }}">Sign in</a>
+      <a class="button" href="{{ url_for('auth.register') }}">Create account</a>
+    </nav>
+  </header>
+  <main class="public-main">
+    {% include "_flashes.html" %}
+    {% block public %}{% endblock %}
+  </main>
+  {% endif %}
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

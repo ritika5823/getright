@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}GetRight · The right part, place, and time{% endblock %}
+{% block public %}
+<section class="hero">
+  <p class="eyebrow">Vidarbha · MIDC · MIHAN</p>
+  <h1>The right part. The right place. The right time.</h1>
+  <p class="lede">GetRight connects factories, suppliers, dealers, and repair shops so a stopped line in Nagpur can find a spare that is already sitting in Hingna, Butibori, or MIHAN.</p>
+  <div class="hero-actions">
+    <a class="button" href="{{ url_for('auth.register') }}">Register your business</a>
+    <a class="button button-secondary" href="{{ url_for('auth.login') }}">Sign in</a>
+  </div>
+  <dl class="stat-row">
+    <div><dt>Businesses</dt><dd>{{ counts.businesses }}</dd></div>
+    <div><dt>Spare parts</dt><dd>{{ counts.parts }}</dd></div>
+    <div><dt>Open requests</dt><dd>{{ counts.open_requests }}</dd></div>
+  </dl>
+</section>
+<section class="grid-3">
+  <article class="panel">
+    <h2>Find the part</h2>
+    <p>Search by part name, number, manufacturer, category, description, and location. Filters for price, condition, supplier type, and distance run together.</p>
+  </article>
+  <article class="panel">
+    <h2>See why it matched</h2>
+    <p>Exact catalogue numbers, probable variants, and possible name matches are separated. A similar name is never treated as proof that two components are interchangeable.</p>
+  </article>
+  <article class="panel">
+    <h2>Exchange it</h2>
+    <p>Post a critical, urgent, or normal request. Suppliers send offers. You accept one. Both sides keep the message history and the fulfilment status.</p>
+  </article>
+</section>
+{% endblock %}
+{% block content %}
+<section class="hero hero-compact">
+  <p class="eyebrow">GetRight</p>
+  <h1>You are signed in.</h1>
+  <p class="lede">Continue to the live dashboard, inventory, or an emergency request.</p>
+  <a class="button" href="{{ url_for('main.dashboard') }}">Open dashboard</a>
+</section>
+{% endblock %}
