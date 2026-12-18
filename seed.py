@@ -62,30 +62,34 @@ REQUESTS = [
     ("butibori-dealer","PLC output module 16 channel","CJ1W-OD232","Omron","Drives & Automation","Relay output, 16 channel","URGENT",2,3,"Butibori MIDC"),
 ]
 
+def seed_data():
+    users={}
+    for row in BUSINESSES:
+        user=User.query.filter_by(demo_key=row["key"]).first()
+        if not user:
+            user=User(demo_key=row["key"], is_demo=True, password_hash=generate_password_hash(DEMO_PASSWORD), business_name=row["name"],contact_person=row["contact"],email=row["email"],phone=row["phone"],business_type=row["type"],city=row["city"],industrial_area=row["area"],address=row["address"],latitude=row["lat"],longitude=row["lng"])
+            db.session.add(user); db.session.flush()
+        users[row["key"].replace("demo-","")]=user
+    owner_keys={"hingna-supplier":"demo-hingna-supplier","butibori-dealer":"demo-butibori-dealer","mihan-repair":"demo-mihan-repair","nagpur-factory":"demo-nagpur-factory","amravati-factory":"demo-amravati-factory"}
+    for index,row in enumerate(PARTS,1):
+        key=f"demo-part-{index:02d}"; owner=users[owner_keys[row[0]].replace("demo-","")]
+        item=InventoryItem.query.filter_by(demo_key=key).first()
+        if not item:
+            item=InventoryItem(demo_key=key,owner_id=owner.id,part_name=row[1],part_number=row[2],manufacturer=row[3],category=row[4],description=row[5],specifications=row[5],quantity=row[6],condition=row[7],price=row[8],location=row[9],latitude=row[10],longitude=row[11],is_available=row[6]>0)
+            db.session.add(item)
+    for index,row in enumerate(REQUESTS,1):
+        key=f"demo-request-{index:02d}"; owner_key="demo-"+row[0]; requester=users[owner_key.replace("demo-","")]
+        request=PartRequest.query.filter_by(demo_key=key).first()
+        if not request:
+            request=PartRequest(demo_key=key,requester_id=requester.id,part_name=row[1],part_number=row[2],manufacturer=row[3],category=row[4],description=row[5],specifications=row[5],quantity_required=row[7],delivery_location=row[9],delivery_latitude=requester.latitude,delivery_longitude=requester.longitude,priority=row[6],required_date=date.today()+timedelta(days=row[8]),status="Open")
+            db.session.add(request)
+    db.session.commit()
+
+
 def seed():
     app=create_app()
     with app.app_context():
-        users={}
-        for row in BUSINESSES:
-            user=User.query.filter_by(demo_key=row["key"]).first()
-            if not user:
-                user=User(demo_key=row["key"], is_demo=True, password_hash=generate_password_hash(DEMO_PASSWORD), business_name=row["name"],contact_person=row["contact"],email=row["email"],phone=row["phone"],business_type=row["type"],city=row["city"],industrial_area=row["area"],address=row["address"],latitude=row["lat"],longitude=row["lng"])
-                db.session.add(user); db.session.flush()
-            users[row["key"].replace("demo-","")]=user
-        owner_keys={"hingna-supplier":"demo-hingna-supplier","butibori-dealer":"demo-butibori-dealer","mihan-repair":"demo-mihan-repair","nagpur-factory":"demo-nagpur-factory","amravati-factory":"demo-amravati-factory"}
-        for index,row in enumerate(PARTS,1):
-            key=f"demo-part-{index:02d}"; owner=users[owner_keys[row[0]].replace("demo-","")]
-            item=InventoryItem.query.filter_by(demo_key=key).first()
-            if not item:
-                item=InventoryItem(demo_key=key,owner_id=owner.id,part_name=row[1],part_number=row[2],manufacturer=row[3],category=row[4],description=row[5],specifications=row[5],quantity=row[6],condition=row[7],price=row[8],location=row[9],latitude=row[10],longitude=row[11],is_available=row[6]>0)
-                db.session.add(item)
-        for index,row in enumerate(REQUESTS,1):
-            key=f"demo-request-{index:02d}"; owner_key="demo-"+row[0]; requester=users[owner_key.replace("demo-","")]
-            request=PartRequest.query.filter_by(demo_key=key).first()
-            if not request:
-                request=PartRequest(demo_key=key,requester_id=requester.id,part_name=row[1],part_number=row[2],manufacturer=row[3],category=row[4],description=row[5],specifications=row[5],quantity_required=row[7],delivery_location=row[9],delivery_latitude=requester.latitude,delivery_longitude=requester.longitude,priority=row[6],required_date=date.today()+timedelta(days=row[8]),status="Open")
-                db.session.add(request)
-        db.session.commit()
+        seed_data()
         print("DEMO DATA seed complete.")
         print("Login password for all demo accounts:",DEMO_PASSWORD)
 

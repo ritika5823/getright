@@ -148,6 +148,12 @@ def create_app(test_config=None):
         return response
 
     init_database(app)
+    if not app.config.get("TESTING"):
+        with app.app_context():
+            if User.query.first() is None:
+                from seed import seed_data
+
+                seed_data()
     if app.config.get("USING_DEFAULT_SECRET") and not app.config.get("TESTING"):
         app.logger.warning("SECRET_KEY is using the local development default. Set SECRET_KEY in .env before a shared deployment.")
     return app
